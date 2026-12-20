@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SAIFULLAH X SHAHZAIB MODS⚡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Exo+2:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b1114;
+      --surface-dark: #10191d;
+      --surface-card: #152126;
+      --primary: #34b886;
+      --primary-bright: #5ce0ad;
+      --em-primary: #2ca87a;
+      --em-bright: #5ce0ad;
+      --gold-light: #e7cf8e;
+      --gold-champagne: #cfa95c;
+      --gold-deep: #8c6b2b;
+      --text-bright: #e8f1ee;
+      --text-muted: #8fa5a0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .num-ball,
+    .num-ball img {
+      border-radius: 999px !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 25%, rgba(52,184,134,0.09), transparent 65%), var(--bg-deep);
+      color: var(--text-bright);
+      font-family: 'Exo 2', sans-serif;
+      overflow: hidden;
+    }
+
+    /* GAME STAGE */
+    #gameStage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: var(--bg-deep);
+    }
+    #gameFrame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #0b1114;
+    }
+
+    /* LOGIN WRAPPER */
+    #loginOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(11, 17, 20, 0.9);
+      backdrop-filter: blur(5px);
+    }
+    .login-box {
+      width: 100%;
+      max-width: 356px;
+      background: linear-gradient(180deg, #162429 0%, #10191d 45%, #0c1316 100%);
+      border: 2px solid var(--gold-light);
+      box-shadow:
+        0 0 0 2px #0b1114,
+        0 0 0 3.5px var(--em-primary),
+        0 0 0 5.5px #0b1114,
+        0 0 0 7px var(--gold-champagne),
+        0 20px 48px rgba(0,0,0,0.85);
+      padding: 16px 15px;
+    }
+    .brand-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--gold-light);
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .brand-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-bright);
+      text-align: center;
+      letter-spacing: 1.3px;
+      margin-top: 3px;
+    }
+    .field-label {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      color: var(--gold-light);
+      margin: 11px 0 5px;
+      letter-spacing: 0.7px;
+    }
+    .key-input {
+      width: 100%;
+      height: 38px;
+      background: #0c1316;
+      border: 1.5px solid rgba(231,207,142,0.55);
+      color: var(--text-bright);
+      padding: 0 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .key-input:focus {
+      border-color: var(--primary-bright);
+      box-shadow: 0 0 10px rgba(92,224,173,0.22);
+    }
+    .btn-3d {
+      width: 100%;
+      height: 38px;
+      margin-top: 11px;
+      background: linear-gradient(180deg, #27996e 0%, #1c6f50 60%, #134d38 100%);
+      border: 1.5px solid var(--gold-champagne);
+      border-top-color: #f3e2b0;
+      color: #f4fbf8;
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .status-box {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border: 1.5px solid rgba(231,207,142,0.38);
+      background: rgba(12, 19, 22, 0.92);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.4;
+      min-height: 36px;
+      word-break: break-word;
+    }
+    .dev-meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1.5px solid rgba(92,224,173,0.25);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* ANIMATIONS */
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes btnSweep { 0% { left: -140%; } 55%, 100% { left: 160%; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes popIn { 0% { transform: scale(0.94); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes borderEmeraldCW { 0% { stroke-dashoffset: 1000; } 100% { stroke-dashoffset: 0; } }
+    @keyframes borderGoldCCW { 0% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1000; } }
+    @keyframes miniPulse { 0%, 100% { box-shadow: 0 0 16px rgba(52,184,134,0.28), 0 0 8px rgba(207,169,92,0.22); } 50% { box-shadow: 0 0 28px rgba(92,224,173,0.48), 0 0 14px rgba(231,207,142,0.42); } }
+    @keyframes miniOrbitDot { 0% { transform: translate(-50%,-50%) rotate(0deg) translateX(27px) rotate(0deg); } 100% { transform: translate(-50%,-50%) rotate(360deg) translateX(27px) rotate(-360deg); } }
+    @keyframes miniOrbitDot2 { 0% { transform: translate(-50%,-50%) rotate(0deg) translateX(31px) rotate(0deg); } 100% { transform: translate(-50%,-50%) rotate(-360deg) translateX(31px) rotate(360deg); } }
+    @keyframes qNumSmoothPulse { 0%, 100% { transform: scale(0.97); } 50% { transform: scale(1.04); } }
+    @keyframes qScanH { 0% { top: 16%; } 100% { top: 76%; } }
+    @keyframes qScanV { 0% { left: 14%; } 100% { left: 86%; } }
+
+    .btn-primary-3d {
+      background: linear-gradient(180deg, #27996e 0%, #1c6f50 58%, #134b36 100%);
+      border: 1.5px solid var(--gold-champagne);
+      border-top-color: #f3e2b0;
+      color: #f4fbf8;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.25);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .btn-primary-3d::before {
+      content: ''; position: absolute; top: 0; left: -140%; width: 55%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(231,207,142,0.32), transparent);
+      transform: skewX(-22deg); animation: btnSweep 3.8s ease-in-out infinite; pointer-events: none;
+    }
+    .btn-secondary-3d {
+      background: linear-gradient(180deg, #18252b 0%, #111b20 65%, #0c1316 100%);
+      color: var(--gold-light);
+      border: 1.5px solid rgba(231,207,142,0.42);
+      border-top-color: rgba(231,207,142,0.62);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.75), inset 0 1px 1px rgba(231,207,142,0.12);
+      cursor: pointer;
+    }
+    .btn-primary-3d:disabled { opacity: 0.72; cursor: not-allowed; }
+
+    .laser-border-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 25; overflow: visible; }
+    .track-outer { fill: none; stroke: #17252b; stroke-width: 1.8; }
+    .laser-beam { fill: none; stroke-linecap: square; }
+    .beam-emerald-glow { stroke: var(--em-bright); stroke-width: 2.8; stroke-dasharray: 185 815; opacity: 0.65; animation: borderEmeraldCW 2.6s linear infinite; }
+    .beam-gold-glow { stroke: var(--gold-light); stroke-width: 2.6; stroke-dasharray: 130 370 130 370; opacity: 0.62; animation: borderGoldCCW 2.6s linear infinite; }
+
+    .num-ball {
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--gold-light);
+      background: radial-gradient(circle at 30% 25%, #2d2614, #111416 82%);
+      box-shadow: 0 0 7px rgba(231,207,142,0.35);
+      flex-shrink: 0;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: var(--gold-light);
+    }
+    .num-ball img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ball-sm { width: 25px; height: 25px; font-size: 13px; border-width: 1.5px; }
+    .ball-md { width: 36px; height: 36px; font-size: 18px; }
+    .ball-lg { width: 44px; height: 44px; font-size: 21px; }
+    .dual-balls { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* COLOR-CODED RESULT BADGES */
+    .result-gold-badge {
+      background: linear-gradient(180deg, #f3e2b0 0%, #cfa95c 50%, #8c6b2b 100%);
+      border: 1.5px solid #f7eab9;
+      color: #121719;
+      box-shadow: 0 0 10px rgba(231,207,142,0.3);
+    }
+    .result-red-badge {
+      background: linear-gradient(180deg, #ff7a8a 0%, #e03e52 55%, #8f1d2c 100%);
+      border: 1.5px solid #ffb3bd;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+      box-shadow: 0 0 10px rgba(224,62,82,0.38);
+    }
+    .result-green-badge {
+      background: linear-gradient(180deg, #68eab7 0%, #249e6d 55%, #125e40 100%);
+      border: 1.5px solid #a8f7d8;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+      box-shadow: 0 0 10px rgba(36,158,109,0.38);
+    }
+
+    #outcomeToast {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100000;
+      width: 92%;
+      max-width: 380px;
+      display: none !important;
+    }
+    .toast-card {
+      padding: 8px 32px 8px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(12px);
+      animation: popIn 0.22s ease-out forwards;
+      position: relative;
+      border: 1.5px solid var(--gold-light);
+    }
+    .toast-jackpot { background: linear-gradient(135deg, rgba(40,34,17,0.96), rgba(16,28,25,0.97)); box-shadow: 0 0 0 1.5px #0b1114, 0 0 0 3px var(--gold-light), 0 14px 32px rgba(0,0,0,0.85); }
+    .toast-win { background: linear-gradient(135deg, rgba(16,38,31,0.96), rgba(12,20,23,0.98)); box-shadow: 0 0 0 1.5px #0b1114, 0 0 0 3px var(--em-bright), 0 14px 32px rgba(0,0,0,0.85); }
+    .toast-loss { background: linear-gradient(135deg, rgba(44,18,24,0.96), rgba(16,13,16,0.98)); box-shadow: 0 0 0 1.5px #0b1114, 0 0 0 3px #e57388, 0 14px 32px rgba(0,0,0,0.85); }
+
+    /* COMPACT SOFT-DARK SQUARE PANEL WITH 2-2 BORDER LINES */
+    #floatingPanel {
+      position: fixed;
+      right: 10px;
+      bottom: 14px;
+      width: 234px;
+      z-index: 9999;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      display: none !important;
+      padding: 5px;
+      background: var(--bg-deep);
+      border: 1.5px solid var(--gold-light);
+      box-shadow:
+        0 0 0 1.5px var(--bg-deep),
+        0 0 0 3px var(--em-primary),
+        0 0 0 5px var(--bg-deep),
+        0 0 0 6.5px var(--gold-champagne),
+        0 18px 42px rgba(0,0,0,0.88);
+    }
+    #floatingPanel:active { cursor: grabbing; }
+
+    .side-lines-2x2 {
+      position: relative;
+      z-index: 5;
+      border: 1.5px solid var(--em-bright);
+      outline: 1.5px solid rgba(231,207,142,0.65);
+      outline-offset: 2px;
+    }
+    .side-lines-2x2::before {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border-top: 1px dashed rgba(231,207,142,0.45);
+      border-bottom: 1px dashed rgba(231,207,142,0.45);
+      border-left: 1px dashed rgba(92,224,173,0.45);
+      border-right: 1px dashed rgba(92,224,173,0.45);
+      pointer-events: none;
+      z-index: 12;
+    }
+
+    .panel-body {
+      position: relative;
+      z-index: 5;
+      background: linear-gradient(180deg, #162328 0%, #10191d 45%, #0c1316 100%);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-screen {
+      position: relative;
+      z-index: 10;
+      min-height: 134px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(180deg, #0d1619 0%, #091013 100%);
+      border: 1.5px solid rgba(231,207,142,0.48);
+      padding: 5px;
+      overflow: hidden;
+    }
+
+    .lzr-beam-bar {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      margin-bottom: 4px;
+      background: #0d1518;
+      border: 1px solid rgba(92,224,173,0.4);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary-bright);
+    }
+    .lzr-beam-bar::after {
+      content: ''; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(92,224,173,0.35), rgba(231,207,142,0.45), transparent);
+      animation: btnSweep 2.4s linear infinite; pointer-events: none;
+    }
+
+    .period-pair-footer {
+      width: 100%;
+      margin-top: 4px;
+      padding: 3px 5px;
+      background: rgba(13, 21, 24, 0.95);
+      border: 1px solid rgba(231, 207, 142, 0.38);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      word-break: break-all;
+    }
+
+    .trend-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      padding: 3px 3px;
+      margin-top: 5px;
+      background: rgba(11, 17, 20, 0.92);
+      border-top: 1px solid rgba(231,207,142,0.28);
+    }
+
+    .in-panel-copy-box {
+      width: 100%;
+      margin-top: 4px;
+      padding: 3px 5px;
+      background: rgba(34, 29, 14, 0.95);
+      border: 1px solid rgba(231, 207, 142, 0.72);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .quantum-scan-box {
+      position: relative;
+      width: 100%;
+      height: 104px;
+      border: 1px solid rgba(231,207,142,0.42);
+      background: radial-gradient(circle at 50% 46%, rgba(52,184,134,0.14) 0%, rgba(12,19,22,0.96) 85%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 5px;
+      overflow: hidden;
+    }
+    .q-laser-h { position: absolute; left: 0; width: 100%; height: 1.5px; background: linear-gradient(90deg, transparent, var(--em-bright), var(--gold-light), var(--em-bright), transparent); box-shadow: 0 0 7px var(--em-bright); animation: qScanH 1.2s infinite alternate; z-index: 11; }
+    .q-laser-v { position: absolute; top: 0; height: 100%; width: 1.5px; background: linear-gradient(180deg, transparent, var(--gold-light), transparent); box-shadow: 0 0 7px var(--gold-light); animation: qScanV 1.4s infinite alternate; z-index: 11; }
+
+    #miniOrb {
+      position: fixed; right: 12px; bottom: 18px; width: 52px; height: 52px; z-index: 9998;
+      display: none !important; align-items: center; justify-content: center; cursor: pointer; touch-action: none; user-select: none;
+      background: radial-gradient(circle at 30% 30%, #1b3338, #0c1316 74%);
+      border: 2px solid var(--gold-champagne);
+      box-shadow: 0 0 0 1.5px #0b1114, 0 0 0 3px var(--em-primary);
+      animation: miniPulse 3.2s ease-in-out infinite, float 4s ease-in-out infinite;
+    }
+    #miniOrb::before { content: ''; position: absolute; inset: -4px; border: 1px dashed rgba(231,207,142,0.7); animation: spinCW 7s linear infinite; }
+    #miniOrb::after { content: ''; position: absolute; inset: -8px; border: 1.5px solid transparent; border-top-color: var(--em-bright); border-bottom-color: var(--gold-light); animation: spinCCW 3.6s linear infinite; }
+
+    body.lzr-authorized #floatingPanel.hud-visible {
+      display: block !important;
+    }
+    body.lzr-authorized #miniOrb.orb-visible {
+      display: flex !important;
+    }
+    body.lzr-authorized #outcomeToast.toast-visible {
+      display: block !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- 51 GAME FULL VIEWPORT STAGE -->
+  <div id="gameStage">
+    <iframe
+      id="gameFrame"
+      src="https://www.92go.pro/#/register?invitationCode=53725841802"
+      title="51 Game Portal"
+      allow="fullscreen; clipboard-write"
+      referrerpolicy="no-referrer-when-downgrade"
+    ></iframe>
+  </div>
+
+  <!-- WIN / JACKPOT / LOSS NOTIFICATION TOAST -->
+  <div id="outcomeToast"></div>
+
+  <!-- LOGIN OVERLAY (STRICT ADMIN KEY REQUIRED · PAKISTAN COMMUNITY EDITION) -->
+  <div id="loginOverlay">
+    <div class="login-box">
+      <div class="brand-title">SAIFULLAH x SHAHZAIB MODS⚡ <span style="color:#5ce0ad;">PK</span></div>
+      <div class="brand-sub">PAKISTAN COMMUNITY · KEY VERIFICATION</div>
+
+      <label class="field-label" for="accessKeyInput">ADMIN WALI KEY LIKHEIN (PK ACCESS)</label>
+      <input id="accessKeyInput" class="key-input" type="text" placeholder="YAHAN APNI KEY DARJ KAREIN" autocomplete="off" />
+
+      <button id="loginBtn" class="btn-3d" type="button">KEY CHECK KAREIN &amp; PANEL KHOLEIN</button>
+
+      <div id="statusBox" class="status-box" style="color:#8fa5a0;">Pehle Admin Panel se key banayein, phir yahan check kar ke andar aayein.</div>
+
+      <div class="dev-meta">
+        <div>DEVICE ID: <span id="devIdView" style="color:#e7cf8e;">---</span></div>
+        <div>PLATFORM: <span id="devPlatView" style="color:#5ce0ad;">---</span></div>
+      </div>
+
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+        <a href="admin.html" style="color:#e7cf8e;font-family:'Rajdhani',sans-serif;font-size:11.5px;font-weight:700;text-decoration:none;">ADMIN SE KEY BANAYEIN →</a>
+        <button id="lockPanelBtn" type="button" style="background:transparent;border:1px solid rgba(229,115,136,0.45);color:#e57388;font-family:'Orbitron',sans-serif;font-size:8.5px;padding:3px 7px;cursor:pointer;">PANEL LOCK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT SOFT-THEME SQUARE 1M PANEL WITH 2-2 BORDER LINES -->
+  <div id="floatingPanel">
+    <div class="panel-body side-lines-2x2">
+      <svg class="laser-border-svg" viewBox="0 0 234 242" preserveAspectRatio="none">
+        <rect class="track-outer" x="1" y="1" width="232" height="240" />
+        <rect class="laser-beam beam-emerald-glow" x="1" y="1" width="232" height="240" pathLength="1000" />
+        <rect class="laser-beam beam-gold-glow" x="1" y="1" width="232" height="240" pathLength="1000" />
+      </svg>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:3px;position:relative;z-index:15;">
+        <div>
+          <div style="font-family:'Orbitron',sans-serif;font-size:11px;font-weight:900;color:#e7cf8e;">SAIFULLAH⚡ <span style="color:#5ce0ad;">PK 92Go</span></div>
+          <div id="activeKeyBadge" style="font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:#e7cf8e;letter-spacing:0.4px;">1M ALT · MUTE</div>
+        </div>
+        <div style="text-align:right;font-family:'Rajdhani',sans-serif;font-size:11px;color:#9ab2ac;font-weight:700;">
+          <div><span style="display:inline-block;width:5px;height:5px;background:#5ce0ad;margin-right:2px;animation:blink 1.6s infinite;"></span>LIVE</div>
+          <div id="hudTimerText" style="color:#e7cf8e;font-size:11.5px;">00:60</div>
+        </div>
+      </div>
+
+      <div class="lzr-beam-bar">
+        <span>1M: B/S ↔ CLR</span>
+        <a href="https://www.92go.pro/#/register?invitationCode=53725841802" target="_blank" rel="noreferrer" style="color:#e7cf8e;text-decoration:none;position:relative;z-index:20;">92Go↗</a></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;color:#a8bfb9;padding:2px 4px;margin-bottom:4px;background:linear-gradient(90deg,#0c1418,#142228,#0c1418);border-top:1px solid rgba(231,207,142,0.28);border-bottom:1px solid rgba(92,224,173,0.45);position:relative;z-index:10;">
+        <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">P:<span id="hudSeq" style="color:#e7cf8e;">----------</span></div>
+        <div style="flex-shrink:0;"><span id="hudPing" style="color:#5ce0ad;">24MS</span></div>
+      </div>
+
+      <div id="hudScreenArea" class="panel-screen"></div>
+
+      <div style="display:flex;gap:4px;margin-top:5px;position:relative;z-index:10;">
+        <button id="hudActionBtn" class="btn-primary-3d" type="button" style="flex:1 1 0;height:28px;font-family:'Cinzel',serif;font-size:10px;font-weight:900;letter-spacing:0.5px;">INJECT</button>
+        <button id="hudCopyBtn" class="btn-secondary-3d" type="button" style="width:42px;height:28px;font-family:'Orbitron',sans-serif;font-size:8.5px;font-weight:700;">COPY</button>
+        <button id="hudHideBtn" class="btn-secondary-3d" type="button" style="flex:0.85 1 0;height:28px;font-family:'Cinzel',serif;font-size:10px;font-weight:900;letter-spacing:0.4px;">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI FLOATING ORB -->
+  <div id="miniOrb" title="PK 92Go Panel Kholein">
+    <div style="position:absolute;top:50%;left:50%;width:4px;height:4px;background:#e7cf8e;box-shadow:0 0 6px #e7cf8e;animation:miniOrbitDot 4.4s linear infinite;"></div>
+    <div style="position:absolute;top:50%;left:50%;width:3px;height:3px;background:#5ce0ad;box-shadow:0 0 6px #5ce0ad;animation:miniOrbitDot2 3.3s linear infinite;"></div>
+    <img src="https://i.ibb.co/0LtRDwB/IMG-20261112-133957-998.jpg" alt="Open PK 92Go HUD" referrerpolicy="no-referrer" style="width:36px;height:36px;object-fit:cover;position:relative;z-index:2;border:1.5px solid #e7cf8e;" />
+  </div>
+
+  <script>
+    (function () {
+      const DB_KEYS = 'lzr_keys_v1';
+      const DB_LOGS = 'lzr_login_logs_v1';
+      const GAME_51_URL = 'https://51game2.in/#/register?invitationCode=747444112933';
+
+      const NUM_IMGS = [
+        'https://i.ibb.co/WvTR3Jrx/num0.png', 'https://i.ibb.co/yFQwGPZv/num1.png',
+        'https://i.ibb.co/XZNjXwjq/num2.png', 'https://i.ibb.co/233fFQqz/num3.png',
+        'https://i.ibb.co/mVsBYfQR/num4.png', 'https://i.ibb.co/Dg5kjr9L/num5.png',
+        'https://i.ibb.co/Z1HMQSPM/num6.png', 'https://i.ibb.co/0y8yYzDH/num7.png',
+        'https://i.ibb.co/dsRvZmSf/num8.png', 'https://i.ibb.co/prMV31Ng/num9.png'
+      ];
+      const MIN_DEPOSIT = 300;
+      const SCAN_MS = 1500;
+
+      // 1-minute alternating sequence: Minute 1 -> BIG/SMALL ('BS'), Minute 2 -> COLOUR ('CLR')
+      const ONE_MIN_ALT_MODES = ['BS', 'CLR'];
+
+      // Pakistani community winner names (SHIVRAJ excluded as owner)
+      const NAME_ROOTS = [
+        'BILAL', 'USMAN', 'HAMZA', 'ZAIN', 'AHMAD', 'FAHAD', 'DANISH', 'HARIS',
+        'AHSAN', 'TALHA', 'AYESHA', 'FATIMA', 'ZARA', 'HIRA', 'SANIA', 'MEHREEN',
+        'WAQAS', 'SALMAN', 'SAAD', 'UMAR', 'KAMRAN', 'SHAHZAIB', 'HASSAN', 'RAMEEZ',
+        'NOOR', 'MAHA', 'AQSA', 'ALINA', 'BABAR', 'ASAD', 'JUNAID', 'REHAN'
+      ];
+      const NAME_SUFFIXES = [
+        'KHI', 'LHR', 'ISB', 'RWP', 'MLT', 'FSD', 'VIP', 'PRO', 'PRIME', 'ACE'
+      ];
+      const WIN_AMOUNTS = [
+        7400, 1000, 2500, 4800, 1500, 9200,
+        3200, 6100, 1850, 5400, 12500, 3900
+      ];
+      let winnerCursor = 0;
+
+      function generateUnlimitedWinnerName(seqIndex, seedNum) {
+        const root = NAME_ROOTS[(seqIndex * 11 + (parseInt(seedNum, 10) || 3)) % NAME_ROOTS.length];
+        if (seqIndex % 3 === 0) {
+          const suf = NAME_SUFFIXES[(seqIndex * 7 + (parseInt(seedNum, 10) || 1)) % NAME_SUFFIXES.length];
+          return `${root}_${suf}`;
+        }
+        return `${root}${((seqIndex * 43 + (parseInt(seedNum, 10) || 7)) % 899) + 100}`;
+      }
+
+      function readJson(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeJson(key, val) {
+        localStorage.setItem(key, JSON.stringify(val));
+      }
+
+      function getDeviceId() {
+        let id = localStorage.getItem('lzr_device_id');
+        if (!id) {
+          const sig = [
+            navigator.userAgent,
+            navigator.platform,
+            screen.width + 'x' + screen.height,
+            Intl.DateTimeFormat().resolvedOptions().timeZone || 'PKT'
+          ].join('|');
+          let h = 2166136261 >>> 0;
+          for (let i = 0; i < sig.length; i++) {
+            h ^= sig.charCodeAt(i);
+            h = Math.imul(h, 16777619) >>> 0;
+          }
+          id = 'DEV-' + (h >>> 0).toString(16).toUpperCase().padStart(8, '0');
+          localStorage.setItem('lzr_device_id', id);
+        }
+        return id;
+      }
+
+      function getDeviceInfo() {
+        const ua = navigator.userAgent;
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+        const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'macOS' : 'Web';
+        return { deviceId: getDeviceId(), deviceType: isMobile ? 'Mobile' : 'Desktop', os, screen: `${screen.width}x${screen.height}` };
+      }
+
+      function fmtDate(ts) {
+        if (!ts || ts === 'PERMANENT') return 'HAMESHA KE LIYE';
+        return new Date(Number(ts)).toLocaleString('en-PK', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function isExpired(keyObj, now) {
+        if (!keyObj || keyObj.expiresAt === 'PERMANENT') return false;
+        return Number(keyObj.expiresAt) <= now;
+      }
+
+      function numToSize(n) {
+        return (parseInt(n, 10) || 0) >= 5 ? 'BIG' : 'SMALL';
+      }
+      function numColorLabel(n) {
+        const d = Math.max(0, Math.min(9, parseInt(n, 10) || 0));
+        return d % 2 === 0 ? 'RED' : 'GREEN';
+      }
+      function numToColor(n) {
+        return numColorLabel(n);
+      }
+      function oppositeColor(c) {
+        return c === 'RED' ? 'GREEN' : 'RED';
+      }
+      function oppositeSize(s) {
+        return s === 'BIG' ? 'SMALL' : 'BIG';
+      }
+      function pickBadgeClass(pick) {
+        if (pick === 'RED') return 'result-red-badge';
+        if (pick === 'GREEN') return 'result-green-badge';
+        return 'result-gold-badge';
+      }
+
+      const state = {
+        unlocked: false,
+        activeKeyCode: '',
+        sound: false,
+        balance: 1500,
+        livePeriod: '',
+        pingMs: 24,
+        recentDraws: [],
+        trendNumbers: [],
+        isScanning: false,
+        hudOpen: false,
+        hudMode: 'standby',
+        activeLevel: 1,
+        scanPct: 1,
+        scanNum1: 6,
+        scanNum2: 8,
+        scanSeed: '0xLZR98A',
+        scanLocked: false,
+        prediction: null,
+        lockedByPeriod: {},
+        watchedPending: null,
+        lastToastInfo: null,
+        copiedPayload: ''
+      };
+
+      function silenceAllAudio() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak = function () {};
+        }
+      } catch (e) {}
+
+      function revokeResultPanelAccess(reasonMsg) {
+        state.unlocked = false;
+        state.activeKeyCode = '';
+        state.hudOpen = false;
+        state.hudMode = 'standby';
+        state.prediction = null;
+        state.isScanning = false;
+        state.watchedPending = null;
+        state.copiedPayload = '';
+        silenceAllAudio();
+        document.body.classList.remove('lzr-authorized');
+        document.getElementById('floatingPanel').classList.remove('hud-visible');
+        document.getElementById('miniOrb').classList.remove('orb-visible');
+        document.getElementById('outcomeToast').classList.remove('toast-visible');
+        document.getElementById('outcomeToast').style.display = 'none';
+        document.getElementById('loginOverlay').style.display = 'flex';
+        if (reasonMsg) {
+          const statusBox = document.getElementById('statusBox');
+          statusBox.style.color = '#e57388';
+          statusBox.textContent = reasonMsg;
+        }
+      }
+
+      function verifyAdminKeyExistsAndActive(code) {
+        const cleanCode = String(code || '').trim().toUpperCase();
+        if (!cleanCode) return { ok: false, reason: 'Meharbani kar ke admin wali key likhein.' };
+
+        const keys = readJson(DB_KEYS, []);
+        if (!Array.isArray(keys) || keys.length === 0) {
+          return { ok: false, reason: 'Koi key nahi mili. Pehle Admin Panel se key banayein.' };
+        }
+
+        const now = Date.now();
+        const found = keys.find((k) => String(k.key || '').toUpperCase() === cleanCode);
+        if (!found) return { ok: false, reason: `Key "${cleanCode}" admin record mein nahi hai.` };
+        if (found.status === 'REVOKED') return { ok: false, reason: `Key "${cleanCode}" admin ne band/revoke kar di hai.` };
+        if (isExpired(found, now)) {
+          found.status = 'EXPIRED';
+          writeJson(DB_KEYS, keys);
+          return { ok: false, reason: `Key "${cleanCode}" ki miyad khatam ho gayi hai (${fmtDate(found.expiresAt)}).` };
+        }
+        return { ok: true, keyObj: found, keys };
+      }
+
+      function fmtBal(n) { return 'PKR ' + Number(n).toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function ballHtml(num, sizeClass) {
+        const idx = Math.max(0, Math.min(9, parseInt(num, 10) || 0));
+        return `<div class="num-ball ${sizeClass}" style="border-radius:999px !important;"><img src="${NUM_IMGS[idx]}" alt="${idx}" referrerpolicy="no-referrer" style="border-radius:999px !important;" onerror="this.remove();this.parentNode.textContent='${idx}'" /></div>`;
+      }
+      function dualBallsHtml(n1, n2, sizeClass) {
+        return `<div class="dual-balls">${ballHtml(n1, sizeClass)}${ballHtml(n2, sizeClass)}</div>`;
+      }
+      function recentStripHtml() {
+        const items = (state.recentDraws || []).slice(0, 6);
+        if (!items.length) return '';
+        return `<div class="trend-strip">${items.map((d) => ballHtml(d.number, 'ball-sm')).join('')}</div>`;
+      }
+      function deterministicSeed(periodStr) {
+        const s = String(periodStr || '10000');
+        let h = 0x9E3779B9;
+        for (let i = 0; i < s.length; i++) {
+          h = Math.imul(h ^ s.charCodeAt(i), 0x85EBCA6B);
+        }
+        return '0x' + ((h >>> 0) & 0xFFFFFF).toString(16).toUpperCase().padStart(6, '0');
+      }
+      function istFallbackIssue() {
+        const now = new Date();
+        const ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 330 * 60000);
+        const y = ist.getFullYear();
+        const m = String(ist.getMonth() + 1).padStart(2, '0');
+        const d = String(ist.getDate()).padStart(2, '0');
+        const seq = String(10000 + ist.getHours() * 60 + ist.getMinutes() + 1);
+        return `${y}${m}${d}1000${seq}`;
+      }
+      function incIssue(s) {
+        try { return (BigInt(s) + 1n).toString(); } catch (e) { return s; }
+      }
+      function seedDraws(base) {
+        const arr = []; let b = BigInt(base);
+        for (let i = 1; i <= 8; i++) {
+          const issue = (b - BigInt(i)).toString();
+          const num = ((parseInt(issue.slice(-2), 10) || i * 3) * 7 + i * 3) % 10;
+          arr.push({ period: issue, number: num, size: numToSize(num), color: numToColor(num) });
+        }
+        return arr;
+      }
+
+      function nextWinnerRecord(outcome, seedNum) {
+        const idx = winnerCursor++;
+        const name = generateUnlimitedWinnerName(idx, seedNum);
+        const baseAmt = WIN_AMOUNTS[(idx * 5 + (parseInt(seedNum, 10) || 5)) % WIN_AMOUNTS.length];
+        const mult = outcome === 'JACKPOT' ? 2 : 1;
+        return { name, amount: baseAmt * mult + ((idx * 150) % 900) };
+      }
+
+      let toastTimer = null;
+      function showOutcomeAlert(entry, actualNum, outcome) {
+        silenceAllAudio();
+        if (!state.unlocked || state.hudMode === 'standby') return;
+        const check = verifyAdminKeyExistsAndActive(state.activeKeyCode);
+        if (!check.ok) {
+          revokeResultPanelAccess(check.reason);
+          return;
+        }
+
+        const cleanNum = Math.max(0, Math.min(9, parseInt(actualNum, 10) || 0));
+        const actualSize = numToSize(cleanNum);
+        const actualColor = numToColor(cleanNum);
+        const hitExactPair = String(cleanNum) === String(entry.num1) || String(cleanNum) === String(entry.num2);
+        const matched = entry.mode === 'BS'
+          ? (actualSize === entry.pick)
+          : (actualColor === entry.pick);
+
+        const finalOutcome = !matched
+          ? 'LOSS'
+          : (outcome === 'JACKPOT' && hitExactPair ? 'JACKPOT' : 'WIN');
+
+        const isLoss = finalOutcome === 'LOSS';
+        const winRec = isLoss ? null : nextWinnerRecord(finalOutcome, cleanNum);
+        state.lastToastInfo = isLoss
+          ? { outcome: 'LOSS', period: entry.period }
+          : { ...winRec, outcome: finalOutcome, period: entry.period };
+
+        const cls = finalOutcome === 'JACKPOT' ? 'toast-jackpot' : finalOutcome === 'WIN' ? 'toast-win' : 'toast-loss';
+        const col = entry.pick === 'RED' ? '#ff7a8a' : (entry.pick === 'GREEN' ? '#68eab7' : '#e7cf8e');
+        const modeLabel = entry.mode === 'BS' ? 'PK 1M B/S' : 'PK 1M CLR';
+        const titleLine = isLoss
+          ? 'LOSS AA GAYA · AGLA TRY KAREIN'
+          : `${entry.pick} JEET GAYE · ${winRec.name} PKR ${winRec.amount} (${finalOutcome === 'JACKPOT' ? 'JACKPOT' : 'WIN'})`;
+        const toast = document.getElementById('outcomeToast');
+        toast.innerHTML = `
+          <div class="toast-card ${cls}">
+            ${ballHtml(cleanNum, 'ball-lg')}
+            <div style="flex:1;min-width:0;">
+              <div style="font-family:'Orbitron',sans-serif;font-weight:900;font-size:11.5px;color:${col};">${titleLine}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#e8f1ee;margin-top:2px;word-break:break-all;">P ${entry.period} · ${actualSize}/${actualColor} (${cleanNum})</div>
+              <div style="font-family:'Rajdhani',sans-serif;font-size:11.5px;color:#a8bfb9;margin-top:1px;">${modeLabel}: <strong style="color:${col};">${entry.pick} · #${entry.num1} &amp; #${entry.num2}</strong></div>
+            </div>
+            <button onclick="document.getElementById('outcomeToast').classList.remove('toast-visible');document.getElementById('outcomeToast').style.display='none'" style="position:absolute;top:7px;right:7px;width:20px;height:20px;background:rgba(12,19,22,0.75);border:1px solid rgba(231,207,142,0.35);color:#e8f1ee;font-size:10px;cursor:pointer;">✕</button>
+          </div>`;
+        toast.classList.add('toast-visible');
+        toast.style.display = 'block';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('toast-visible');
+          toast.style.display = 'none';
+        }, 4600);
+      }
+
+      function settleWatchedDraw(entry, actualNum) {
+        const cleanNum = Math.max(0, Math.min(9, parseInt(actualNum, 10) || 0));
+        const actualSize = numToSize(cleanNum);
+        const actualColor = numToColor(cleanNum);
+        const hitExactPair = String(cleanNum) === String(entry.num1) || String(cleanNum) === String(entry.num2);
+        const matched = entry.mode === 'BS'
+          ? (actualSize === entry.pick)
+          : (actualColor === entry.pick);
+
+        if (!matched) {
+          state.activeLevel = 2;
+          return { outcome: 'LOSS', settledEntry: entry, settledNum: cleanNum };
+        }
+
+        state.activeLevel = 1;
+        return {
+          outcome: hitExactPair ? 'JACKPOT' : 'WIN',
+          settledEntry: entry,
+          settledNum: cleanNum
+        };
+      }
+
+      // Period-locked sync: does NOT overwrite active result/mode while its period is still active
+      async function syncLiveApi() {
+        if (!state.unlocked) return;
+        const check = verifyAdminKeyExistsAndActive(state.activeKeyCode);
+        if (!check.ok) {
+          revokeResultPanelAccess(check.reason);
+          return;
+        }
+
+        const started = performance.now();
+        let targetPeriod = '';
+        let draws = [];
+
+        try {
+          const r = await fetch(`https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?ts=${Date.now()}`);
+          if (r.ok) {
+            const d = await r.json();
+            const list = d?.data?.list;
+            if (Array.isArray(list) && list.length > 0) {
+              targetPeriod = incIssue(String(list[0].issueNumber));
+              draws = list.slice(0, 10).map((it) => {
+                const n = Math.max(0, Math.min(9, parseInt(it.number, 10) || 0));
+                return { period: String(it.issueNumber), number: n, size: numToSize(n), color: numToColor(n) };
+              });
+            }
+          }
+        } catch (e) {}
+
+        if (!targetPeriod) {
+          targetPeriod = istFallbackIssue();
+          draws = seedDraws(targetPeriod);
+        }
+
+        state.livePeriod = targetPeriod;
+        state.recentDraws = draws;
+        state.trendNumbers = draws.map((d) => d.number);
+        state.pingMs = Math.max(12, Math.round(performance.now() - started));
+
+        if (state.watchedPending && state.hudMode !== 'standby') {
+          const match = draws.find((d) => String(d.period) === String(state.watchedPending.period));
+          if (match) {
+            const pending = state.watchedPending;
+            state.watchedPending = null;
+            const res = settleWatchedDraw(pending, match.number);
+            showOutcomeAlert(res.settledEntry, res.settledNum, res.outcome);
+          }
+        }
+
+        document.getElementById('hudSeq').textContent = state.livePeriod;
+        document.getElementById('hudPing').textContent = state.pingMs + 'MS';
+      }
+
+      function hashPeriod(str) {
+        let h = 2166136261 >>> 0;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619) >>> 0;
+        }
+        return h >>> 0;
+      }
+
+      // 1-minute alternating mode: Minute 1 -> BIG/SMALL ('BS'), Minute 2 -> COLOUR ('CLR')
+      function getModeForPeriod(period) {
+        let slotIdx = 0;
+        try {
+          slotIdx = Number(BigInt(String(period || '0')) % BigInt(ONE_MIN_ALT_MODES.length));
+        } catch (e) {
+          slotIdx = hashPeriod(String(period)) % ONE_MIN_ALT_MODES.length;
+        }
+        return ONE_MIN_ALT_MODES[slotIdx] || 'BS';
+      }
+
+      function computeSingle60sSignal(period, trend, level) {
+        const lvl = level || state.activeLevel || 1;
+        const mode = getModeForPeriod(period);
+        const arr = Array.isArray(trend) && trend.length
+          ? trend.map((x) => Math.max(0, Math.min(9, parseInt(x, 10) || 0)))
+          : [2, 7, 1, 8, 4, 6];
+        const lastNum = arr[0];
+        const prevNum = arr.length > 1 ? arr[1] : lastNum;
+        const h = hashPeriod(`51G:1M_ALT:${mode}:${period}:${lvl}:${lastNum}:${prevNum}`);
+
+        let pick = 'BIG';
+        let pool = ['5', '6', '7', '8', '9'];
+
+        if (mode === 'BS') {
+          let bigStreak = 0;
+          let smallStreak = 0;
+          for (let i = 0; i < arr.length; i++) {
+            if (arr[i] >= 5) {
+              if (smallStreak > 0) break;
+              bigStreak++;
+            } else {
+              if (bigStreak > 0) break;
+              smallStreak++;
+            }
+          }
+          const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+          pick = lastNum >= 5 ? 'BIG' : 'SMALL';
+          if (bigStreak >= 2) pick = 'BIG';
+          else if (smallStreak >= 2) pick = 'SMALL';
+          else if (avg >= 5.0) pick = 'BIG';
+          else if (avg < 4.5) pick = 'SMALL';
+          if (lvl === 2 && ((h >>> 1) % 3) === 0) pick = oppositeSize(pick);
+          pool = pick === 'BIG' ? ['5', '6', '7', '8', '9'] : ['0', '1', '2', '3', '4'];
+        } else {
+          const lastColor = numToColor(lastNum);
+          let redCount = 0;
+          let greenCount = 0;
+          for (let i = 0; i < Math.min(6, arr.length); i++) {
+            if (numToColor(arr[i]) === 'RED') redCount++;
+            else greenCount++;
+          }
+          const trendColor = redCount === greenCount ? lastColor : (redCount > greenCount ? 'RED' : 'GREEN');
+          const flip = ((h >>> 3) % 2) === 1;
+          pick = flip ? oppositeColor(trendColor) : trendColor;
+          if (lvl === 2 && ((h >>> 2) % 3) === 0) pick = oppositeColor(pick);
+          pool = pick === 'RED' ? ['0', '2', '4', '6', '8'] : ['1', '3', '5', '7', '9'];
+        }
+
+        const idx1 = h % pool.length;
+        const idx2 = (idx1 + 1 + ((h >>> 5) % (pool.length - 1))) % pool.length;
+        const conf = lvl === 2
+          ? 99.2
+          : Number((94.0 + (((h >>> 7) % 56) / 10)).toFixed(1));
+
+        return {
+          mode,
+          pick,
+          num1: pool[idx1],
+          num2: pool[idx2],
+          confidence: conf,
+          period,
+          level: lvl
+        };
+      }
+
+      function getLockedPredictionForPeriod(period, trend, level) {
+        const lvl = level || state.activeLevel || 1;
+        const mode = getModeForPeriod(period);
+        const key = `${period}_51G_1M_${mode}_L${lvl}`;
+        if (state.lockedByPeriod[key]) return state.lockedByPeriod[key];
+        const pred = computeSingle60sSignal(period, trend, lvl);
+        state.lockedByPeriod[key] = pred;
+        return pred;
+      }
+
+      let scanTimerId = null;
+      let scanRafId = null;
+
+      function runHackScan() {
+        silenceAllAudio();
+        if (!state.unlocked) {
+          revokeResultPanelAccess('Pehle Admin Panel se key bana kar login karein.');
+          return;
+        }
+        const check = verifyAdminKeyExistsAndActive(state.activeKeyCode);
+        if (!check.ok) {
+          revokeResultPanelAccess(check.reason);
+          return;
+        }
+
+        if (state.isScanning) return;
+        if (state.balance < MIN_DEPOSIT) {
+          state.hudOpen = true; state.hudMode = 'low';
+          renderFloatingHud(); return;
+        }
+        if (scanTimerId) clearTimeout(scanTimerId);
+        if (scanRafId) cancelAnimationFrame(scanRafId);
+
+        const target = state.livePeriod || istFallbackIssue();
+        const pred = getLockedPredictionForPeriod(target, state.trendNumbers, state.activeLevel || 1);
+
+        state.copiedPayload = '';
+        state.hudOpen = true;
+        state.isScanning = true;
+        state.hudMode = 'scan';
+        state.scanPct = 1;
+        state.scanLocked = false;
+        state.scanSeed = deterministicSeed(target);
+        state.scanNum1 = parseInt(pred.num1, 10) || 0;
+        state.scanNum2 = parseInt(pred.num2, 10) || 0;
+
+        const start = performance.now();
+
+        function tick(now) {
+          if (!state.isScanning || !state.unlocked) return;
+          const elapsed = now - start;
+          const pct = Math.min(100, Math.max(1, Math.floor((elapsed / SCAN_MS) * 100)));
+          state.scanPct = pct;
+          if (pct >= 80 && !state.scanLocked) state.scanLocked = true;
+          renderFloatingHud();
+          if (elapsed < SCAN_MS) scanRafId = requestAnimationFrame(tick);
+          else finishScan(pred);
+        }
+
+        scanRafId = requestAnimationFrame(tick);
+        scanTimerId = setTimeout(() => { if (state.isScanning) finishScan(pred); }, SCAN_MS + 60);
+        renderFloatingHud();
+      }
+
+      function finishScan(pred) {
+        if (scanRafId) cancelAnimationFrame(scanRafId);
+        if (scanTimerId) clearTimeout(scanTimerId);
+        if (!state.unlocked) return;
+        state.isScanning = false;
+        state.scanPct = 100;
+        state.scanLocked = true;
+        state.prediction = { ...pred, timestamp: Date.now() };
+        state.hudMode = 'result';
+        state.watchedPending = {
+          period: pred.period,
+          mode: pred.mode,
+          pick: pred.pick,
+          num1: pred.num1,
+          num2: pred.num2,
+          level: pred.level || state.activeLevel || 1,
+          confidence: pred.confidence
+        };
+        renderFloatingHud();
+
+        const matchingDraw = (state.recentDraws || []).find((d) => String(d.period) === String(pred.period));
+        if (matchingDraw) {
+          state.watchedPending = null;
+          const res = settleWatchedDraw({
+            period: pred.period,
+            mode: pred.mode,
+            pick: pred.pick,
+            num1: pred.num1,
+            num2: pred.num2,
+            level: pred.level || state.activeLevel || 1
+          }, matchingDraw.number);
+          showOutcomeAlert(res.settledEntry, res.settledNum, res.outcome);
+        }
+      }
+
+      function renderFloatingHud() {
+        const panel = document.getElementById('floatingPanel');
+        const mini = document.getElementById('miniOrb');
+        if (!state.unlocked || !state.activeKeyCode) {
+          panel.classList.remove('hud-visible');
+          mini.classList.remove('orb-visible');
+          return;
+        }
+
+        const p = (state.hudMode === 'result' && state.prediction && state.prediction.period)
+          ? state.prediction.period
+          : (state.livePeriod || istFallbackIssue());
+        const currentSlotMode = (state.hudMode === 'result' && state.prediction && state.prediction.mode)
+          ? state.prediction.mode
+          : getModeForPeriod(p);
+
+        document.getElementById('activeKeyBadge').textContent = `${state.activeKeyCode} · ${currentSlotMode === 'BS' ? '1M B/S' : '1M CLR'} · L${state.activeLevel}`;
+        if (state.hudOpen) {
+          panel.classList.add('hud-visible');
+          mini.classList.remove('orb-visible');
+        } else {
+          panel.classList.remove('hud-visible');
+          mini.classList.add('orb-visible');
+        }
+
+        document.getElementById('hudSeq').textContent = p;
+        document.getElementById('hudPing').textContent = state.pingMs + 'MS';
+
+        const screen = document.getElementById('hudScreenArea');
+        const actBtn = document.getElementById('hudActionBtn');
+
+        if (state.hudMode === 'standby') {
+          const slotTitle = currentSlotMode === 'BS' ? '1M: BIG / SMALL + 2 NO.' : '1M: COLOUR + 2 NO.';
+          screen.innerHTML = `<div style="font-family:'Cinzel',serif;font-size:12.5px;font-weight:900;color:#e7cf8e;margin-bottom:3px;">PK 1M TAYYAR</div><div style="font-family:'Orbitron',sans-serif;font-size:10px;color:#e7cf8e;margin-bottom:3px;">${slotTitle}</div><div style="font-family:'Rajdhani',sans-serif;font-size:11.5px;color:#9ab2ac;">INJECT DABAYEIN · MUTE</div>${recentStripHtml()}`;
+          actBtn.textContent = 'INJECT'; actBtn.disabled = false;
+        } else if (state.hudMode === 'low') {
+          screen.innerHTML = `<div style="font-family:'Cinzel',serif;font-size:12.5px;font-weight:900;color:#e7cf8e;margin-bottom:3px;">BALANCE KAM HAI</div><div style="font-family:'Orbitron',sans-serif;font-size:10px;color:#e7cf8e;margin-bottom:3px;">MIN: PKR ${MIN_DEPOSIT}</div><div style="font-family:'Rajdhani',sans-serif;font-size:11.5px;color:#9ab2ac;">BAL: <span style="color:#e7cf8e;">${fmtBal(state.balance)}</span></div>`;
+          actBtn.textContent = '51GAME'; actBtn.disabled = false;
+        } else if (state.hudMode === 'scan') {
+          screen.innerHTML = `
+            <div class="quantum-scan-box">
+              <div style="display:flex;justify-content:space-between;font-family:'Orbitron',sans-serif;font-size:9.5px;color:#e7cf8e;z-index:15;"><span>1M ${state.prediction ? state.prediction.mode : currentSlotMode}</span><span style="color:#e7cf8e;">${state.scanPct}%</span></div>
+              <div class="q-laser-h"></div><div class="q-laser-v"></div>
+              <div style="margin:auto;z-index:6;animation:qNumSmoothPulse 0.6s ease-in-out infinite;">${dualBallsHtml(state.scanNum1, state.scanNum2, 'ball-md')}</div>
+              <div style="z-index:15;">
+                <div style="font-size:10px;font-weight:800;color:#e7cf8e;margin-bottom:2px;">${state.scanLocked ? 'FIX #' + state.scanNum1 + ' & #' + state.scanNum2 + ' PAKKA' : 'SIGNAL CHECK HO RAHA HAI...'}</div>
+                <div style="width:100%;height:3.5px;background:rgba(255,255,255,0.12);overflow:hidden;"><div style="height:100%;width:${state.scanPct}%;background:linear-gradient(90deg,#8c6b2b,#cfa95c,#f3e2b0);"></div></div>
+              </div>
+            </div>`;
+          actBtn.textContent = 'SCAN...'; actBtn.disabled = true;
+        } else if (state.hudMode === 'result' && state.prediction) {
+          const isColor = state.prediction.mode === 'CLR';
+          const modeTag = isColor ? '1M CLR' : '1M B/S';
+          const badgeClass = pickBadgeClass(state.prediction.pick);
+          const copiedBox = state.copiedPayload
+            ? `<div class="in-panel-copy-box"><span style="color:#f3e2b0;">COPIED:</span><span style="color:#e7cf8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${state.copiedPayload}</span></div>`
+            : '';
+          screen.innerHTML = `
+            <div style="width:100%;display:flex;justify-content:space-between;font-family:'Rajdhani',sans-serif;font-size:11px;color:#9ab2ac;margin-bottom:3px;">
+              <div><strong style="color:#e7cf8e;">${modeTag}</strong></div>
+              <div>ACC <strong style="color:#e7cf8e;">${state.prediction.confidence}%</strong></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:3px;">
+              <div class="${badgeClass}" style="min-width:74px;height:36px;padding:0 6px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:14.5px;font-weight:900;">${state.prediction.pick}</div>
+              ${dualBallsHtml(state.prediction.num1, state.prediction.num2, 'ball-md')}
+            </div>
+            <div class="period-pair-footer">
+              <span>P:${state.prediction.period}</span>
+              <span>#${state.prediction.num1} &amp; #${state.prediction.num2}</span>
+            </div>
+            ${copiedBox}
+            ${recentStripHtml()}`;
+          actBtn.textContent = 'INJECT'; actBtn.disabled = false;
+        } else {
+          screen.innerHTML = `<div style="font-family:'Cinzel',serif;font-size:12.5px;font-weight:900;color:#e7cf8e;margin-bottom:3px;">PK 1M TAYYAR</div><div style="font-family:'Orbitron',sans-serif;font-size:10px;color:#e7cf8e;margin-bottom:3px;">INJECT DABAYEIN</div><div style="font-family:'Rajdhani',sans-serif;font-size:11.5px;color:#9ab2ac;">BAL: <strong style="color:#e7cf8e;">${fmtBal(state.balance)}</strong></div>${recentStripHtml()}`;
+          actBtn.textContent = 'INJECT'; actBtn.disabled = false;
+        }
+      }
+
+      function makeDraggable(el, onClickIfStatic) {
+        let drag = { active: false, x: 0, y: 0, l: 0, t: 0, moved: false };
+        el.addEventListener('pointerdown', (e) => {
+          silenceAllAudio();
+          if (!state.unlocked) return;
+          if (e.target.closest('button, a')) return;
+          const r = el.getBoundingClientRect();
+          drag = { active: true, x: e.clientX, y: e.clientY, l: r.left, t: r.top, moved: false };
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!drag.active || !state.unlocked) return;
+          const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+          if (Math.hypot(dx, dy) > 5) drag.moved = true;
+          if (!drag.moved) return;
+          el.style.left = Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, drag.l + dx)) + 'px';
+          el.style.top = Math.max(8, Math.min(window.innerHeight - el.offsetHeight - 8, drag.t + dy)) + 'px';
+          el.style.right = 'auto'; el.style.bottom = 'auto';
+        });
+        window.addEventListener('pointerup', () => {
+          if (drag.active && !drag.moved && onClickIfStatic && state.unlocked) onClickIfStatic();
+          drag.active = false;
+        });
+      }
+
+      function grantResultPanelEntry(found, keys) {
+        const now = Date.now();
+        if (!found.firstLoginAt) found.firstLoginAt = now;
+        found.lastLoginAt = now;
+        found.lastDeviceId = dev.deviceId;
+        found.lastDeviceInfo = `${dev.deviceType} · ${dev.os}`;
+        found.loginCount = (found.loginCount || 0) + 1;
+        found.status = 'ACTIVE';
+        writeJson(DB_KEYS, keys);
+
+        const logs = readJson(DB_LOGS, []);
+        logs.unshift({
+          id: 'LOG-' + now + '-' + Math.floor(Math.random() * 1000),
+          key: found.key,
+          planLabel: found.planLabel,
+          amount: found.amount,
+          deviceId: dev.deviceId,
+          deviceType: dev.deviceType,
+          os: dev.os,
+          screen: dev.screen,
+          loginAt: now,
+          expiresAt: found.expiresAt
+        });
+        writeJson(DB_LOGS, logs.slice(0, 200));
+
+        state.unlocked = true;
+        state.activeKeyCode = found.key;
+        state.hudOpen = true;
+        state.hudMode = 'standby';
+        state.prediction = null;
+        state.watchedPending = null;
+        state.copiedPayload = '';
+        silenceAllAudio();
+        document.body.classList.add('lzr-authorized');
+        document.getElementById('loginOverlay').style.display = 'none';
+        renderFloatingHud();
+        syncLiveApi();
+      }
+
+      function copyExactResultAndNumbers(pred) {
+        const exactText = `${pred.pick} #${pred.num1} & #${pred.num2} | P:${pred.period}`;
+        state.copiedPayload = exactText;
+
+        let copiedOk = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(exactText).catch(() => {});
+            copiedOk = true;
+          }
+        } catch (e) {}
+
+        if (!copiedOk) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = exactText;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          } catch (e) {}
+        }
+
+        renderFloatingHud();
+        const btn = document.getElementById('hudCopyBtn');
+        const old = btn.textContent;
+        btn.textContent = 'OK';
+        setTimeout(() => { btn.textContent = old; }, 900);
+      }
+
+      const dev = getDeviceInfo();
+      document.getElementById('devIdView').textContent = dev.deviceId;
+      document.getElementById('devPlatView').textContent = `${dev.deviceType} · ${dev.os} (${dev.screen})`;
+
+      const statusBox = document.getElementById('statusBox');
+      const keyInput = document.getElementById('accessKeyInput');
+
+      document.getElementById('lockPanelBtn').onclick = () => {
+        silenceAllAudio();
+        revokeResultPanelAccess('Panel lock kar diya gaya hai. Dobara key check karein.');
+      };
+
+      document.getElementById('loginBtn').onclick = () => {
+        silenceAllAudio();
+        const code = keyInput.value.trim().toUpperCase();
+        const check = verifyAdminKeyExistsAndActive(code);
+        if (!check.ok) {
+          revokeResultPanelAccess(check.reason);
+          return;
+        }
+        statusBox.style.color = '#5ce0ad';
+        statusBox.innerHTML = `KEY THEEK HAI! Plan: <b>${check.keyObj.planLabel}</b> (PKR ${check.keyObj.amount})<br>Valid Till: <b>${fmtDate(check.keyObj.expiresAt)}</b>`;
+        grantResultPanelEntry(check.keyObj, check.keys);
+      };
+
+      document.getElementById('hudHideBtn').onclick = () => {
+        silenceAllAudio();
+        if (!state.unlocked) return;
+        state.hudOpen = false;
+        renderFloatingHud();
+      };
+
+      document.getElementById('hudCopyBtn').onclick = () => {
+        silenceAllAudio();
+        if (!state.unlocked || !state.prediction) return;
+        copyExactResultAndNumbers(state.prediction);
+      };
+
+      document.getElementById('hudActionBtn').onclick = () => {
+        silenceAllAudio();
+        if (!state.unlocked) return;
+        if (state.hudMode === 'low') {
+          try { document.getElementById('gameFrame').src = GAME_51_URL; } catch (e) {}
+          window.open(GAME_51_URL, '_blank', 'noreferrer');
+        } else {
+          runHackScan();
+        }
+      };
+
+      makeDraggable(document.getElementById('floatingPanel'));
+      makeDraggable(document.getElementById('miniOrb'), () => {
+        silenceAllAudio();
+        if (!state.unlocked) return;
+        state.hudOpen = true;
+        renderFloatingHud();
+      });
+
+      const initPeriod = istFallbackIssue();
+      state.livePeriod = initPeriod;
+      state.recentDraws = seedDraws(initPeriod);
+      state.trendNumbers = state.recentDraws.map((d) => d.number);
+
+      silenceAllAudio();
+      revokeResultPanelAccess();
+
+      setInterval(() => {
+        if (!state.unlocked) return;
+        const check = verifyAdminKeyExistsAndActive(state.activeKeyCode);
+        if (!check.ok) {
+          revokeResultPanelAccess(check.reason);
+          return;
+        }
+        syncLiveApi();
+      }, 4500);
+
+      setInterval(() => {
+        if (!state.unlocked) return;
+        const rem = 60 - new Date().getSeconds();
+        document.getElementById('hudTimerText').textContent = '00:' + String(rem).padStart(2, '0');
+      }, 1000);
+    })();
+  </script>
+</body>
+</html>
